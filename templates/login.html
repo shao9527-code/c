@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DaiP智能聊天室 - 登录</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <h1 class="app-title">DaiP智能聊天室</h1>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">昵称</label>
+                    <input type="text" id="username" placeholder="请输入您的昵称" required>
+                </div>
+                <div class="form-group">
+                    <label for="server">选择服务器</label>
+                    <select id="server" required>
+                        <option value="">加载中...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="room">聊天室</label>
+                    <input type="text" id="room" value="default" placeholder="默认房间" readonly>
+                </div>
+                <button type="submit" class="login-btn">登录</button>
+                <div id="error-message" class="error-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/socket.io.min.js"></script>
+    <script src="/static/js/login.js"></script>
+</body>
+</html>

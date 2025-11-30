@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DaiP智能聊天室</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- 侧边栏：在线用户列表 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="sidebar-title">DaiP聊天室</h2>
+            </div>
+            <div class="room-info">
+                <div class="room-name" id="current-room">默认房间</div>
+                <div class="online-count"><span id="online-users-count">0</span> 人在线</div>
+            </div>
+            <div class="user-list" id="user-list">
+                <!-- 在线用户列表将通过JavaScript动态生成 -->
+                <div class="user-item">
+                    <div class="user-avatar">加</div>
+                    <div class="user-name">加载中...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主聊天区域 -->
+        <div class="chat-main">
+            <div class="chat-header">
+                <h2>聊天室</h2>
+                <button id="logout-btn" class="logout-btn">退出</button>
+            </div>
+            <div class="messages-container" id="messages-container">
+                <!-- 消息将通过JavaScript动态生成 -->
+                <div class="message system">
+                    <div class="message-content">正在连接到服务器...</div>
+                </div>
+            </div>
+            <div class="message-input-container">
+                <button id="emoji-btn" class="emoji-btn">😊</button>
+                <div class="message-input-wrapper">
+                    <textarea id="message-input" placeholder="输入消息... 支持@电影和@川小农命令"></textarea>
+                </div>
+                <button id="send-btn" class="send-btn" disabled>发送</button>
+                <!-- 表情包选择面板 -->
+                <div id="emoji-panel" class="emoji-panel">
+                    <div class="emoji-grid" id="emoji-grid">
+                        <!-- 表情包将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="/static/js/chat.js"></script>
+</body>
+</html>
